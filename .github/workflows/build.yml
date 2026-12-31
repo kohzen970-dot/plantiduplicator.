@@ -9,7 +9,7 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
-      - run: unzip -o PlantiDuplicator.zip && gradle assembleDebug
+            - run: unzip -o PlantiDuplicator.zip && echo "rootProject.name='PlantiDuplicator'" >> settings.gradle && gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: PlantiDuplicator-APK
